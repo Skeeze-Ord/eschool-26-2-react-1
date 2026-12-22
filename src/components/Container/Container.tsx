@@ -32,25 +32,29 @@ function Container() {
             </div>
 
             <div className={styles.card_list}>
-                <Card title="HTML" description="Язык разметки" backgroundColor="#e3f2fd">
-                    <span>HTML</span>
+                <Card title="Тайлер Дёрден" description="Первое правило клуба: никому не рассказывать о клубе." backgroundColor="#e8e1d9">
+                    <span>Бойцовский клуб</span>
                 </Card>
 
-                <Card title="CSS" description="Язык стилей" backgroundColor="#fce4ec">
-                    <span>CSS</span>
+                <Card title="Тони Сопрано" description="Семейный человек. Просто у него немного специфическая работа." backgroundColor="#e8e8e8">
+                    <span>Клан Сопрано</span>
                 </Card>
 
-                <Card title="JavaScript" description="Язык программирования" backgroundColor="#fff9c4">
-                    <span>JS</span>
+                <Card title="Рик Санчез" description="Гениальный учёный, которому категорически нельзя давать алкоголь." backgroundColor="#dff0dc">
+                    <span>Рик и Морти</span>
                 </Card>
 
-                <Card title="React" description="Библиотека для интерфейсов" backgroundColor="#e8f5e9">
-                    <span>React</span>
+                <Card title="Джон Уик" description="Просто хотел спокойно пожить. Но у кого-то были другие планы." backgroundColor="#dce4ef">
+                    <span>Джон Уик</span>
                 </Card>
 
-                <Card title="TypeScript" description="JavaScript с типизацией" backgroundColor="#e1f5fe" />
+                <Card title="Уолтер Уайт" description="Начал с одной небольшой проблемы и немного увлёкся." backgroundColor="#e9e1d2">
+                    <span>Во все тяжкие</span>
+                </Card>
 
-                <Card title="Vite" description="Инструмент сборки" backgroundColor="#f3e5f5" />
+                <Card title="Шрек" description="Не любит гостей, но почему-то постоянно их принимает." backgroundColor="#dcebd4">
+                    <span>Шрек</span>
+                </Card>
             </div>
         </main>
     );
