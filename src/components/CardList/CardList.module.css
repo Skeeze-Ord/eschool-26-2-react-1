@@ -1,0 +1,29 @@
+.card_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.card_list > * {
+    min-width: 0;
+}
+
+.card_list :global(.card) {
+    height: 100%;
+}
+
+@media (max-width: 600px) {
+    .card_list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+.empty {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #777777;
+}
