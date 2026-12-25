@@ -1,11 +1,11 @@
-import {useState} from 'react';
+import { useState } from 'react';
 
-import Greeting from "../Greeting/Greeting.tsx";
-import NameChangeButton from "../NameChangeButton/NameChangeButton.tsx";
 import Card from "../Card/Card.tsx";
 import cards from "./CardsEnum.tsx"
 
 import styles from "./Container.module.css";
+import Greeting from "./Greeting/Greeting.tsx";
+import NameChangeButton from "./NameChangeButton/NameChangeButton.tsx";
 
 
 const names = ['Арман', 'Даниил', 'Дмитрий', 'Руслан', 'Максим', 'Гоша'];
@@ -27,17 +27,18 @@ function Container() {
 
     return (
         <main>
-            <div className={styles.greeting_section}>
-                <Greeting name={name} isChanged={isChanged}/>
-                <NameChangeButton onNameChange={handleNameChange}/>
+            <div className={ styles.greeting_section }>
+                <Greeting name={ name } isChanged={ isChanged }/>
+                <NameChangeButton onNameChange={ handleNameChange }/>
             </div>
 
-            <div className={styles.card_list}>
-                {cards.map((card) => (
-                    <Card key={card.id} title={card.title} description={card.description} backgroundColor={card.backgroundColor}>
-                        {card.children}
+            <div className={ styles.card_list }>
+                { cards.map((card) => (
+                    <Card key={ card.id } title={ card.title } description={ card.description }
+                          backgroundColor={ card.backgroundColor }>
+                        { card.children }
                     </Card>
-                ))}
+                )) }
             </div>
         </main>
     );

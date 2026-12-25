@@ -12,14 +12,14 @@ export default cards = [
         id: 1,
         title: 'Уолтер Уайт',
         description: 'Начал с одной небольшой проблемы и немного увлёкся.',
-        backgroundColor: '#e9e1d2',
+        backgroundColor: '#e9e1d2'
     },
 
     {
         id: 2,
         title: 'Шрек',
         description: 'Не любит гостей, но почему-то постоянно их принимает.',
-        backgroundColor: '#dcebd4',
+        backgroundColor: '#dcebd4'
     },
     {
         id: 3,
@@ -39,6 +39,6 @@ export default cards = [
         id: 5,
         title: 'Джон Уик',
         description: 'Просто хотел спокойно пожить. Но у кого-то были другие планы.',
-        backgroundColor: '#dce4ef',
-    },
+        backgroundColor: '#dce4ef'
+    }
 ]

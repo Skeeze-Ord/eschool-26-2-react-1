@@ -1,0 +1,171 @@
+import styles from "./BookOrder.module.css"
+
+import { useState } from "react";
+import BookCard from './BookCard/BookCard.tsx'
+import DeliveryOptions from "./DeliveryOptions/DeliveryOptions.tsx";
+import GiftSection from "./GiftSection/GiftSection.tsx";
+import OrderSummary from "./OrderSummary/OrderSummary.tsx";
+
+type BookType = 'paper' | 'ebook';
+type CoverType = 'soft' | 'hard';
+type DeliveryType = 'pickup' | 'courier';
+
+export interface Book {
+    id: number;
+    title: string;
+    author: string;
+    price: number;
+    qty: number;
+    type: BookType;
+    cover?: CoverType;
+}
+
+export interface Delivery {
+    type: DeliveryType;
+    address: string;
+    point: string;
+    giftWrap: boolean;
+}
+
+const initialBooks: Book[] = [
+    { id: 1, title: 'Дюна', author: 'Фрэнк Герберт', price: 900, qty: 0, type: 'paper', cover: 'soft' },
+    { id: 2, title: 'Мастер и Маргарита', author: 'Михаил Булгаков', price: 400, qty: 0, type: 'ebook' },
+    { id: 3, title: 'Атомные привычки', author: 'Джеймс Клир', price: 650, qty: 0, type: 'paper', cover: 'soft' }
+];
+
+const initialDelivery: Delivery = {
+    type: 'pickup',
+    address: '',
+    point: '',
+    giftWrap: false
+};
+
+function BookOrder() {
+    const [books, setBooks] = useState<Book[]>(initialBooks);
+    const [delivery, setDelivery] = useState<Delivery>(initialDelivery)
+    const [isGift, setIsGift] = useState<boolean>(false);
+    const [giftNote, setGiftNote] = useState<string>('');
+    const [sent, setSent] = useState<boolean>(false);
+
+    const handleBookChange = (id: number, patch: Partial<Book>) => {
+        setBooks(prevBooks =>
+            prevBooks.map(book =>
+                book.id === id ? { ...book, ...patch } : book
+            )
+        );
+
+        setSent(false);
+    }
+
+    const handleDeliveryChange = (patch: Partial<Delivery>) => {
+        setDelivery(prevState => ({
+            ...prevState, ...patch
+        }))
+
+        setSent(false);
+    }
+
+    const handleGiftChange = (patch: { isGift?: boolean; giftNote?: string }) => {
+        if (patch.isGift !== undefined) {
+            setIsGift(patch.isGift);
+        }
+
+        if (patch.giftNote !== undefined) {
+            setGiftNote(patch.giftNote);
+        }
+
+        setSent(false);
+    }
+
+    const handleSubmit = () => {
+        setSent(true);
+    }
+
+    const handleReset = () => {
+        setBooks(initialBooks.map(book => ({ ...book })));
+
+        setDelivery({
+            type: 'pickup',
+            address: '',
+            point: '',
+            giftWrap: false
+        });
+
+        setIsGift(false);
+        setGiftNote('');
+        setSent(false);
+    }
+
+    const booksCount = books.reduce((sum, book) => sum + book.qty, 0);
+
+    const total = books.reduce((sum, book) => {
+        const coverPrice = book.type === 'paper' && book.cover === 'hard' ? 200 : 0;
+
+        return sum + book.qty * (book.price + coverPrice);
+    }, 0) + (delivery.type === 'courier' && delivery.giftWrap ? 100 : 0);
+
+    return (
+        <main className={ styles.order }>
+            <h1 className={ styles.title }>Заказ книг</h1>
+
+            <div className={ styles.books }>
+                { books.map(book => (
+                    <BookCard
+                        key={ book.id }
+                        book={ book }
+                        onChange={ patch => handleBookChange(book.id, patch) }
+                    />
+                )) }
+            </div>
+
+            <DeliveryOptions
+                delivery={ delivery }
+                onChange={ handleDeliveryChange }
+            />
+
+            <GiftSection
+                isGift={ isGift }
+                giftNote={ giftNote }
+                onChange={ handleGiftChange }
+            />
+
+            <OrderSummary
+                booksCount={ booksCount }
+                total={ total }
+            />
+
+            <div className={ styles.actions }>
+                <button
+                    type="button"
+                    onClick={ handleSubmit }
+                    disabled={ booksCount === 0 }
+                >
+                    Оформить заказ
+                </button>
+
+                <button
+                    type="button"
+                    onClick={ handleReset }
+                >
+                    Сбросить
+                </button>
+            </div>
+
+            { sent && (
+                <section className={ styles.result }>
+                    <h2>Заказ оформлен</h2>
+                {/*    <pre>*/}
+                {/*    { JSON.stringify({*/}
+                {/*        books,*/}
+                {/*        delivery,*/}
+                {/*        isGift,*/}
+                {/*        giftNote*/}
+                {/*    }, null, 2) }*/}
+                {/*</pre>*/}
+                </section>
+            ) }
+        </main>
+    );
+}
+
+export default BookOrder;
