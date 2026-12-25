@@ -3,6 +3,7 @@ import Container from "./components/Container/Container.tsx";
 import BookOrder from "./components/BookOrder/BookOrder.tsx";
 import CardsControlled from './components/CardsControlled/CardsControlled.tsx'
 import CardsUncontrolled from './components/CardsUncontrolled/CardsUncontrolled.tsx'
+import Timer from './components/Timer/Timer.tsx'
 
 function App() {
 
@@ -13,6 +14,7 @@ function App() {
             <BookOrder/>
             <CardsControlled/>
             <CardsUncontrolled/>
+            <Timer/>
         </>
     )
 }
