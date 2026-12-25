@@ -1,14 +1,13 @@
-import type { ReactNode } from 'react';
+import Card from '../Card/Card.tsx';
+import type { CardData } from '../../data/initialCards.ts';
 
-import styles from "./CardList.module.css";
+import styles from './CardList.module.css';
 
-import Card from '../Card/Card.tsx'
+interface CardListProps {
+    cards: CardData[];
+}
 
-// interface CardList {
-//
-// }
-
-function CardList({ cards }) {
+function CardList({ cards }: CardListProps) {
     return (
         <div className={ styles.card_list }>
             { cards.length > 0 ? (
@@ -20,7 +19,7 @@ function CardList({ cards }) {
                     />
                 ))
             ) : (
-                <p className={styles.empty}>Ничего не найдено</p>
+                <p className={ styles.empty }>Ничего не найдено</p>
             ) }
         </div>
     );

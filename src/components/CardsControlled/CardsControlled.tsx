@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import CardList from '../CardList/CardList.tsx'
 import { initialCards } from '../../data/initialCards.ts'
+import { filterCards } from '../../data/filterCards.ts'
 
 import styles from './CardsControlled.module.css'
 
@@ -8,12 +9,7 @@ function CardsControlled() {
     const [query, setQuery] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const filteredCards = initialCards.filter(card => {
-        const searchQuery = query.toLowerCase();
-
-        return card.title.toLowerCase().includes(searchQuery)
-            || card.description.toLowerCase().includes(searchQuery);
-    });
+    const filteredCards = filterCards(initialCards, query);
 
     const handleClear = () => {
         setQuery('');
@@ -23,7 +19,7 @@ function CardsControlled() {
 
     return (
         <div className={ styles.container }>
-            <h2 className={ styles.title }>Контроллируемый поиск</h2>
+            <h2 className={ styles.title }>Контролируемый поиск</h2>
 
             <div className={ styles.search }>
                 <input

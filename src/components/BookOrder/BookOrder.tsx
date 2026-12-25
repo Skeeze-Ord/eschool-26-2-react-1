@@ -82,15 +82,8 @@ function BookOrder() {
     }
 
     const handleReset = () => {
-        setBooks(initialBooks.map(book => ({ ...book })));
-
-        setDelivery({
-            type: 'pickup',
-            address: '',
-            point: '',
-            giftWrap: false
-        });
-
+        setBooks(initialBooks);
+        setDelivery(initialDelivery);
         setIsGift(false);
         setGiftNote('');
         setSent(false);
@@ -154,14 +147,9 @@ function BookOrder() {
             { sent && (
                 <section className={ styles.result }>
                     <h2>Заказ оформлен</h2>
-                    {/*    <pre>*/ }
-                    {/*    { JSON.stringify({*/ }
-                    {/*        books,*/ }
-                    {/*        delivery,*/ }
-                    {/*        isGift,*/ }
-                    {/*        giftNote*/ }
-                    {/*    }, null, 2) }*/ }
-                    {/*</pre>*/ }
+                    {/*<pre>*/}
+                    {/*    { JSON.stringify({ books, delivery, isGift, giftNote }, null, 2) }*/}
+                    {/*</pre>*/}
                 </section>
             ) }
         </main>
