@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
-import type { Quote } from "./types";
-
 import QuoteCard from './QuoteCard/QuoteCard.tsx';
 import CategorySelect from './CategorySelect/CategorySelect.tsx';
 
 import styles from './Quotes.module.css';
 
+interface QuoteProps {
+    quote: string;
+    author: string;
+    category: string;
+}
+
 function Quotes() {
-    const [quote, setQuote] = useState<Quote | null>(null);
+    const [quote, setQuote] = useState<QuoteProps | null>(null);
     const [category, setCategory] = useState('');
     const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
     const [requestId, setRequestId] = useState(0);
@@ -41,7 +45,7 @@ function Quotes() {
                     throw new Error(`Ошибка запроса ${ url }. Статус: ${ response.status }`);
                 }
 
-                const data: Quote[] = await response.json();
+                const data: QuoteProps[] = await response.json();
 
                 if (data.length == 0) {
                     throw new Error('Цитата не найдена...');
@@ -85,7 +89,7 @@ function Quotes() {
         <section className={ styles.container }>
             <h2 className={ styles.title }>Цитата дня</h2>
 
-            <div className={styles.quotes}>
+            <div className={ styles.quotes }>
                 <CategorySelect
                     value={ category }
                     onChange={ handleCategoryChange }
