@@ -3,7 +3,8 @@ import Container from "./components/Container/Container.tsx";
 import BookOrder from "./components/BookOrder/BookOrder.tsx";
 import Timer from './components/Timer/Timer.tsx'
 import Quotes from './components/Quotes/Quotes.tsx'
-import Cards from './components/Cards/Cards.tsx'
+import CardsControlled from './components/Cards/CardsControlled/CardsControlled.tsx'
+import CardsUncontrolled from './components/Cards/CardsUncontrolled/CardsUncontrolled.tsx'
 
 function App() {
     return (
@@ -12,7 +13,8 @@ function App() {
             <main>
                 <Container/>
                 <BookOrder/>
-                <Cards/>
+                <CardsControlled/>
+                <CardsUncontrolled/>
                 <Timer/>
                 <Quotes/>
             </main>
