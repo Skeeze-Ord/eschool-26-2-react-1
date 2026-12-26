@@ -1,19 +1,39 @@
 import type { Book } from "../BookOrder";
+import { useState } from "react";
 
 import styles from "./BookCard.module.css";
 
 interface BookCardProps {
     book: Book;
     onChange: (patch: Partial<Book>) => void;
+    onReset: () => void;
 }
 
 function BookCard({ book, onChange }: BookCardProps) {
+    const [initialBook] = useState(book);
+
+    const isChanged = book.qty !== initialBook.qty
+        || book.type !== initialBook.type
+        || book.cover !== initialBook.cover;
+
     return (
         <div className={ styles.card }>
             <div className={ styles.info }>
                 <h3 className={ styles.title }>{ book.title }</h3>
                 <p className={ styles.author }>{ book.author }</p>
                 <p className={ styles.price }>{ book.price } ₽</p>
+
+                { isChanged && (
+                    <button
+                        type="button"
+                        className={ styles.reset }
+                        onClick={ () => onChange({ cover: undefined, ...initialBook }) }
+                        disabled={ !isChanged }
+                    >
+                        Сбросить
+                    </button>
+                ) }
+
             </div>
 
             <div className={ styles.controls }>
@@ -21,7 +41,7 @@ function BookCard({ book, onChange }: BookCardProps) {
                     <button
                         type="button"
                         onClick={ () => onChange({ qty: Math.max(0, book.qty - 1) }) }
-                        disabled={book.qty == 0}
+                        disabled={ book.qty == 0 }
                     >
                         −
                     </button>
