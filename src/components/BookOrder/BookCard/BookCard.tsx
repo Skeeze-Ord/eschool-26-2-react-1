@@ -54,7 +54,10 @@ function BookCard({ book, onChange }: BookCardProps) {
                             type="radio"
                             name={ `type-${ book.id }` }
                             checked={ book.type === "ebook" }
-                            onChange={ () => onChange({ type: "ebook" }) }
+                            onChange={ () => onChange({
+                                type: "ebook",
+                                cover: null
+                            }) }
                         />
                         Электронная
                     </label>
