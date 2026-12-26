@@ -8,8 +8,8 @@ import Cards from './components/Cards/Cards.tsx'
 function App() {
     return (
         <>
+            <Header/>
             <main>
-                <Header/>
                 <Container/>
                 <BookOrder/>
                 <Cards/>

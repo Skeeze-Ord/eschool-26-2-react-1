@@ -50,14 +50,12 @@ function Quotes() {
                 setQuote(data[0]);
                 setStatus('ready');
                 isInitialRequest.current = false;
-            } catch (error) {
+            } catch {
                 if (controller.signal.aborted) {
                     return;
                 }
 
                 setStatus('error');
-
-                console.log(error);
             }
         }
 
