@@ -39,6 +39,8 @@ function Timer() {
 
     return (
         <section className={styles.timer}>
+            <h2 className={styles.title}>Таймер</h2>
+
             <TimerDisplay seconds={seconds} />
 
             <TimerControls
