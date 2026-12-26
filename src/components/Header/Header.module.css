@@ -19,8 +19,10 @@
     text-decoration: underline;
 }
 
-.navigation a.is-active {
-    color: #dddddd;
+.navigation a:global(.active) {
+    color: #888;
+    pointer-events: none;
+    cursor: default;
 }
 
 .header h1 {
