@@ -40,6 +40,12 @@ const initialDelivery: Delivery = {
     giftWrap: false
 };
 
+function getBookPrice(book: Book) {
+    const isHardCover = book.type === 'paper' && book.cover === 'hard';
+
+    return isHardCover ? book.price + 200 : book.price;
+}
+
 function BookOrder() {
     const [books, setBooks] = useState<Book[]>(initialBooks);
     const [delivery, setDelivery] = useState<Delivery>(initialDelivery)
@@ -91,11 +97,9 @@ function BookOrder() {
 
     const booksCount = books.reduce((sum, book) => sum + book.qty, 0);
 
-    const total = books.reduce((sum, book) => {
-        const coverPrice = book.type === 'paper' && book.cover === 'hard' ? 200 : 0;
-
-        return sum + book.qty * (book.price + coverPrice);
-    }, 0) + (delivery.type === 'courier' && delivery.giftWrap ? 100 : 0);
+    const booksPrice = books.reduce((sum, book) => sum + book.qty * getBookPrice(book), 0);
+    const wrapPrice = delivery.type === 'courier' && delivery.giftWrap ? 100 : 0;
+    const total = booksPrice + wrapPrice;
 
     const order = {
         books: books.filter((book) => book.qty > 0),
@@ -103,10 +107,13 @@ function BookOrder() {
             ? { type: delivery.type, point: delivery.point }
             : { type: delivery.type, address: delivery.address, giftWrap: delivery.giftWrap },
         isGift: isGift,
-        giftNote: delivery.type === 'courier' ? giftNote : null
+        giftNote: delivery.type === 'courier' ? giftNote : null,
+        total: total
     }
 
-    const isAddressMissing = delivery.type === 'courier' && !delivery.address.trim();
+    const isAddressMissing =
+        (delivery.type === 'courier' && !delivery.address.trim())
+        || (delivery.type === 'pickup' && !delivery.point);
 
     const canSubmit = booksCount > 0 && !isAddressMissing;
 
