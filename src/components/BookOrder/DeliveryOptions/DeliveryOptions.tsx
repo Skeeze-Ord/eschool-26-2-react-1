@@ -65,7 +65,6 @@ function DeliveryOptions({ delivery, onChange }: DeliveryOptionsProps) {
                             value={ delivery.point }
                             onChange={ event => onChange({ point: event.target.value }) }
                         >
-                            <option value="">Выберите пункт</option>
                             <option value="ул. Ленина, 10">ул. Ленина, 10</option>
                             <option value="ул. Мира, 25">ул. Мира, 25</option>
                             <option value="ул. Республики, 50">ул. Республики, 50</option>

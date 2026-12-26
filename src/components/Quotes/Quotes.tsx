@@ -59,7 +59,7 @@ function Quotes() {
             }
         }
 
-        fetchQuote();
+        void fetchQuote();
 
         return () => {
             controller.abort();
@@ -91,7 +91,7 @@ function Quotes() {
             />
 
             { status === "loading" && (
-                <p>Загрузка...</p>
+                <div className={ styles.preloader } role="status" aria-label="Загрузка..."></div>
             ) }
 
             { status === "error" && (

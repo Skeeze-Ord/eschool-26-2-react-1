@@ -97,6 +97,19 @@ function BookOrder() {
         return sum + book.qty * (book.price + coverPrice);
     }, 0) + (delivery.type === 'courier' && delivery.giftWrap ? 100 : 0);
 
+    const order = {
+        books: books.filter((book) => book.qty > 0),
+        delivery: delivery.type == 'pickup'
+            ? { type: delivery.type, point: delivery.point }
+            : { type: delivery.type, address: delivery.address, giftWrap: delivery.giftWrap },
+        isGift: isGift,
+        giftNote: delivery.type === 'courier' ? giftNote : null
+    }
+
+    const isAddressMissing = delivery.type === 'courier' && !delivery.address.trim();
+
+    const canSubmit = booksCount > 0 && !isAddressMissing;
+
     return (
         <section className={ styles.order }>
             <h1 className={ styles.title }>Заказ книг</h1>
@@ -131,7 +144,7 @@ function BookOrder() {
                 <button
                     type="button"
                     onClick={ handleSubmit }
-                    disabled={ booksCount === 0 }
+                    disabled={ !canSubmit }
                 >
                     Оформить заказ
                 </button>
@@ -145,12 +158,12 @@ function BookOrder() {
             </div>
 
             { sent && (
-                <section className={ styles.result }>
+                <div className={ styles.result }>
                     <h2>Заказ оформлен</h2>
                     <pre>
-                        { JSON.stringify({ books, delivery, isGift, giftNote }, null, 2) }
+                        { JSON.stringify(order, null, 2) }
                     </pre>
-                </section>
+                </div>
             ) }
         </section>
     );

@@ -21,6 +21,7 @@ function BookCard({ book, onChange }: BookCardProps) {
                     <button
                         type="button"
                         onClick={ () => onChange({ qty: Math.max(0, book.qty - 1) }) }
+                        disabled={book.qty == 0}
                     >
                         −
                     </button>
