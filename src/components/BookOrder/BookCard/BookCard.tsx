@@ -6,7 +6,6 @@ import styles from "./BookCard.module.css";
 interface BookCardProps {
     book: Book;
     onChange: (patch: Partial<Book>) => void;
-    onReset: () => void;
 }
 
 function BookCard({ book, onChange }: BookCardProps) {
