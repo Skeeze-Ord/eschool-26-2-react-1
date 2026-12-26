@@ -38,18 +38,20 @@ function Timer() {
     }
 
     return (
-        <section className={styles.timer}>
+        <section className={styles.container}>
             <h2 className={styles.title}>Таймер</h2>
 
-            <TimerDisplay seconds={seconds} />
+            <div className={styles.timer}>
+                <TimerDisplay seconds={seconds} />
 
-            <TimerControls
-                isRunning={isRunning}
-                onToggle={handleToggle}
-                onForward={handleForward}
-                onBackward={handleBackward}
-                onReset={handleReset}
-            />
+                <TimerControls
+                    isRunning={isRunning}
+                    onToggle={handleToggle}
+                    onForward={handleForward}
+                    onBackward={handleBackward}
+                    onReset={handleReset}
+                />
+            </div>
         </section>
     );
 }

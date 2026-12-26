@@ -119,7 +119,7 @@ function BookOrder() {
     const canSubmit = booksCount > 0 && !isAddressMissing;
 
     return (
-        <section className={ styles.order }>
+        <section className={ styles.container }>
             <h1 className={ styles.title }>Заказ книг</h1>
 
             <div className={ styles.books }>

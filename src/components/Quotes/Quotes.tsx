@@ -82,34 +82,38 @@ function Quotes() {
     }
 
     return (
-        <section className={ styles.quotes }>
+        <section className={ styles.container }>
             <h2 className={ styles.title }>Цитата дня</h2>
 
-            <CategorySelect
-                value={ category }
-                onChange={ handleCategoryChange }
-            />
+            <div className={styles.quotes}>
+                <CategorySelect
+                    value={ category }
+                    onChange={ handleCategoryChange }
+                />
 
-            { status === "loading" && (
-                <div className={ styles.preloader } role="status" aria-label="Загрузка..."></div>
-            ) }
+                { status === "loading" && (
+                    <div className={ styles.preloader } role="status" aria-label="Загрузка..."></div>
+                ) }
 
-            { status === "error" && (
-                <div>
-                    <p>Не удалось загрузить цитату</p>
-                    <button type="button" onClick={ handleRetry }>
-                        Повторить
-                    </button>
-                </div>
-            ) }
+                { status === "error" && (
+                    <div className={ styles.error } role="alert">
+                        <p>Не удалось загрузить цитату</p>
+                        <button type="button" onClick={ handleRetry }>
+                            Повторить
+                        </button>
+                    </div>
+                ) }
 
-            { status === "ready" && quote && (
-                <QuoteCard quote={ quote }/>
-            ) }
+                { status === "ready" && quote && (
+                    <>
+                        <QuoteCard quote={ quote }/>
 
-            <button type="button" onClick={ handleRandomQuote }>
-                Получить случайную цитату
-            </button>
+                        <button type="button" onClick={ handleRandomQuote }>
+                            Получить случайную цитату
+                        </button>
+                    </>
+                ) }
+            </div>
         </section>
     )
 }
