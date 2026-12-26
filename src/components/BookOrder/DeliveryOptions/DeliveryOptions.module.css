@@ -97,3 +97,7 @@
     height: 16px;
     accent-color: #333333;
 }
+
+.required {
+    color: red;
+}

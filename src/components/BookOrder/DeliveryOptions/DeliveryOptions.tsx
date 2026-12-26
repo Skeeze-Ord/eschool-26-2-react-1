@@ -37,7 +37,7 @@ function DeliveryOptions({ delivery, onChange }: DeliveryOptionsProps) {
             { delivery.type === "courier" && (
                 <div className={ styles.details }>
                     <label className={ styles.field }>
-                        Адрес доставки
+                        <p>Адрес доставки <span className={styles.required}>*</span></p>
                         <input
                             type="text"
                             value={ delivery.address }
@@ -60,7 +60,7 @@ function DeliveryOptions({ delivery, onChange }: DeliveryOptionsProps) {
             { delivery.type === "pickup" && (
                 <div className={ styles.details }>
                     <label className={ styles.field }>
-                        Пункт самовывоза
+                        <p>Пункт самовывоза <span className={styles.required}>*</span></p>
                         <select
                             value={ delivery.point }
                             onChange={ event => onChange({ point: event.target.value }) }
