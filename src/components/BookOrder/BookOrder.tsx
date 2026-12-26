@@ -147,9 +147,9 @@ function BookOrder() {
             { sent && (
                 <section className={ styles.result }>
                     <h2>Заказ оформлен</h2>
-                    {/*<pre>*/}
-                    {/*    { JSON.stringify({ books, delivery, isGift, giftNote }, null, 2) }*/}
-                    {/*</pre>*/}
+                    <pre>
+                        { JSON.stringify({ books, delivery, isGift, giftNote }, null, 2) }
+                    </pre>
                 </section>
             ) }
         </main>
