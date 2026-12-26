@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Quote } from "./types";
 
@@ -28,7 +28,7 @@ function Quotes() {
                 url = '/api/randomquotes';
 
                 if (category) {
-                    url += '?category=' + category;
+                    url += '?categories=' + category;
                 }
             }
 
@@ -41,7 +41,7 @@ function Quotes() {
                     throw new Error(`Ошибка запроса ${ url }. Статус: ${ response.status }`);
                 }
 
-                const data: Quote = await response.json();
+                const data: Quote[] = await response.json();
 
                 if (data.length == 0) {
                     throw new Error('Цитата не найдена...');
@@ -51,7 +51,13 @@ function Quotes() {
                 setStatus('ready');
                 isInitialRequest.current = false;
             } catch (error) {
+                if (controller.signal.aborted) {
+                    return;
+                }
+
                 setStatus('error');
+
+                console.log(error);
             }
         }
 
@@ -74,37 +80,36 @@ function Quotes() {
     }
 
     const handleRetry = () => {
-        // isInitialRequest.current = false;
         setRequestId(id => id + 1);
     }
 
     return (
-        <section className={styles.quotes}>
-            <h2 className={styles.title}>Цитата дня</h2>
+        <section className={ styles.quotes }>
+            <h2 className={ styles.title }>Цитата дня</h2>
 
             <CategorySelect
-                value={category}
-                onChange={handleCategoryChange}
+                value={ category }
+                onChange={ handleCategoryChange }
             />
 
-            {status === "loading" && (
+            { status === "loading" && (
                 <p>Загрузка...</p>
-            )}
+            ) }
 
-            {status === "error" && (
+            { status === "error" && (
                 <div>
                     <p>Не удалось загрузить цитату</p>
-                    <button type="button" onClick={handleRetry}>
+                    <button type="button" onClick={ handleRetry }>
                         Повторить
                     </button>
                 </div>
-            )}
+            ) }
 
-            {status === "ready" && quote && (
-                <QuoteCard quote={quote} />
-            )}
+            { status === "ready" && quote && (
+                <QuoteCard quote={ quote }/>
+            ) }
 
-            <button type="button" onClick={handleRandomQuote}>
+            <button type="button" onClick={ handleRandomQuote }>
                 Получить случайную цитату
             </button>
         </section>

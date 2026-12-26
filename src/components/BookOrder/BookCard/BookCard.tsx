@@ -59,7 +59,7 @@ function BookCard({ book, onChange }: BookCardProps) {
                             onChange={
                                 () => onChange({
                                     type: "ebook",
-                                    cover: null
+                                    cover: undefined
                                 })
                             }
                         />
