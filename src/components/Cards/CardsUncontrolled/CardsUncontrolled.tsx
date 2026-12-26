@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
 import CardList from '../CardList/CardList.tsx'
-import { initialCards } from '../../data/initialCards.ts'
-import { filterCards } from '../../data/filterCards.ts'
+import { filterCards } from '../../../data/filterCards.ts'
+import { initialCards } from '../../../data/initialCards.ts'
 
-import styles from './CardsControlled.module.css'
+import styles from './CardsUncontrolled.module.css'
 
-function CardsControlled() {
+function CardsUncontrolled() {
     const [query, setQuery] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -14,20 +14,21 @@ function CardsControlled() {
     const handleClear = () => {
         setQuery('');
 
-        inputRef.current?.focus();
+        if (inputRef.current) {
+            inputRef.current.value = '';
+            inputRef.current.focus();
+        }
     }
 
     return (
         <div className={ styles.container }>
-            <h2 className={ styles.title }>Контролируемый поиск</h2>
+            <h2 className={ styles.title }>Неконтролируемый поиск</h2>
 
             <div className={ styles.search }>
-                <input
-                    ref={ inputRef }
-                    type="text"
-                    value={ query }
-                    onChange={ e => setQuery(e.target.value) }
-                    placeholder="Поиск..."
+                <input ref={ inputRef }
+                       type="text"
+                       onChange={ e => setQuery(e.target.value) }
+                       placeholder="Поиск..."
                 />
 
                 <button type="button" onClick={ handleClear }>
@@ -40,4 +41,4 @@ function CardsControlled() {
     )
 }
 
-export default CardsControlled;
+export default CardsUncontrolled;
