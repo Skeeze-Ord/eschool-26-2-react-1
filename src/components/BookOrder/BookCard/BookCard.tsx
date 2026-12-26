@@ -41,10 +41,12 @@ function BookCard({ book, onChange }: BookCardProps) {
                             type="radio"
                             name={ `type-${ book.id }` }
                             checked={ book.type === "paper" }
-                            onChange={ () => onChange({
-                                type: "paper",
-                                cover: "soft"
-                            }) }
+                            onChange={
+                                () => onChange({
+                                    type: "paper",
+                                    cover: "soft"
+                                })
+                            }
                         />
                         Бумажная
                     </label>
@@ -54,10 +56,12 @@ function BookCard({ book, onChange }: BookCardProps) {
                             type="radio"
                             name={ `type-${ book.id }` }
                             checked={ book.type === "ebook" }
-                            onChange={ () => onChange({
-                                type: "ebook",
-                                cover: null
-                            }) }
+                            onChange={
+                                () => onChange({
+                                    type: "ebook",
+                                    cover: null
+                                })
+                            }
                         />
                         Электронная
                     </label>
