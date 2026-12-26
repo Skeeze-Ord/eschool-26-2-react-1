@@ -108,6 +108,7 @@ function BookOrder() {
             : { type: delivery.type, address: delivery.address, giftWrap: delivery.giftWrap },
         isGift: isGift,
         giftNote: delivery.type === 'courier' ? giftNote : null,
+        booksCount: booksCount,
         total: total
     }
 
