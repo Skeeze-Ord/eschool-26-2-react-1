@@ -87,7 +87,7 @@ function Quotes() {
 
     return (
         <section className={ styles.container }>
-            <h2 className={ styles.title }>Цитата дня</h2>
+            <h2 className={ styles.title }>Цитаты</h2>
 
             <div className={ styles.quotes }>
                 <CategorySelect
