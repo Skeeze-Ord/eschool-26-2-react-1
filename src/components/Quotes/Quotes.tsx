@@ -1,0 +1,114 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import type { Quote } from "./types";
+
+import QuoteCard from './QuoteCard/QuoteCard.tsx';
+import CategorySelect from './CategorySelect/CategorySelect.tsx';
+
+import styles from './Quotes.module.css';
+
+function Quotes() {
+    const [quote, setQuote] = useState<Quote | null>(null);
+    const [category, setCategory] = useState('');
+    const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
+    const [requestId, setRequestId] = useState(0);
+
+    const isInitialRequest = useRef(true);
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function fetchQuote() {
+            setStatus("loading");
+            setQuote(null);
+
+            let url = '/api/quoteoftheday';
+
+            if (!isInitialRequest.current) {
+                url = '/api/randomquotes';
+
+                if (category) {
+                    url += '?category=' + category;
+                }
+            }
+
+            try {
+                const response = await fetch(url, {
+                    signal: controller.signal
+                })
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка запроса ${ url }. Статус: ${ response.status }`);
+                }
+
+                const data: Quote = await response.json();
+
+                if (data.length == 0) {
+                    throw new Error('Цитата не найдена...');
+                }
+
+                setQuote(data[0]);
+                setStatus('ready');
+                isInitialRequest.current = false;
+            } catch (error) {
+                setStatus('error');
+            }
+        }
+
+        fetchQuote();
+
+        return () => {
+            controller.abort();
+        };
+    }, [category, requestId]);
+
+    const handleCategoryChange = (value: string) => {
+        isInitialRequest.current = false;
+        setCategory(value);
+    }
+
+    const handleRandomQuote = () => {
+        isInitialRequest.current = false;
+        setCategory('');
+        setRequestId(id => id + 1);
+    }
+
+    const handleRetry = () => {
+        // isInitialRequest.current = false;
+        setRequestId(id => id + 1);
+    }
+
+    return (
+        <div className={styles.quotes}>
+            <h2 className={styles.title}>Цитата дня</h2>
+
+            <CategorySelect
+                value={category}
+                onChange={handleCategoryChange}
+            />
+
+            {status === "loading" && (
+                <p>Загрузка...</p>
+            )}
+
+            {status === "error" && (
+                <div>
+                    <p>Не удалось загрузить цитату</p>
+                    <button type="button" onClick={handleRetry}>
+                        Повторить
+                    </button>
+                </div>
+            )}
+
+            {status === "ready" && quote && (
+                <QuoteCard quote={quote} />
+            )}
+
+            <button type="button" onClick={handleRandomQuote}>
+                Получить случайную цитату
+            </button>
+        </div>
+    )
+}
+
+export default Quotes;

@@ -4,6 +4,7 @@ import BookOrder from "./components/BookOrder/BookOrder.tsx";
 import CardsControlled from './components/CardsControlled/CardsControlled.tsx'
 import CardsUncontrolled from './components/CardsUncontrolled/CardsUncontrolled.tsx'
 import Timer from './components/Timer/Timer.tsx'
+import Quotes from './components/Quotes/Quotes.tsx'
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
             <CardsControlled/>
             <CardsUncontrolled/>
             <Timer/>
+            <Quotes/>
         </>
     )
 }

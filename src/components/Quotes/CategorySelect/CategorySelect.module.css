@@ -1,0 +1,16 @@
+.select {
+    width: 100%;
+    max-width: 240px;
+    padding: 11px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.select:focus {
+    border-color: #555555;
+}

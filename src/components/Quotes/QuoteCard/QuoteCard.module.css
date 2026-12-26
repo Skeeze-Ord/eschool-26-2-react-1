@@ -1,0 +1,21 @@
+.card {
+    width: 100%;
+    padding: 28px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.text {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.author {
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #777777;
+    text-align: right;
+}
