@@ -3,10 +3,10 @@ import CardsUncontrolled from './CardsUncontrolled/CardsUncontrolled.tsx'
 
 function Cards() {
     return (
-        <div>
+        <section>
             <CardsControlled/>
             <CardsUncontrolled/>
-        </div>
+        </section>
     )
 }
 

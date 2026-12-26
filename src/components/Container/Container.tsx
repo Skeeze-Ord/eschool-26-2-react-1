@@ -23,12 +23,12 @@ function Container() {
     }
 
     return (
-        <main>
+        <section>
             <div className={ styles.greeting_section }>
                 <Greeting name={ name } isChanged={ isChanged }/>
                 <NameChangeButton onNameChange={ handleNameChange }/>
             </div>
-        </main>
+        </section>
     );
 }
 

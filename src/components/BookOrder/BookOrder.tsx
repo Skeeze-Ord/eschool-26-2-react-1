@@ -98,7 +98,7 @@ function BookOrder() {
     }, 0) + (delivery.type === 'courier' && delivery.giftWrap ? 100 : 0);
 
     return (
-        <main className={ styles.order }>
+        <section className={ styles.order }>
             <h1 className={ styles.title }>Заказ книг</h1>
 
             <div className={ styles.books }>
@@ -152,7 +152,7 @@ function BookOrder() {
                     </pre>
                 </section>
             ) }
-        </main>
+        </section>
     );
 }
 

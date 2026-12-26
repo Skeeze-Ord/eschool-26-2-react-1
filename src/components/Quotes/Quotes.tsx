@@ -79,7 +79,7 @@ function Quotes() {
     }
 
     return (
-        <div className={styles.quotes}>
+        <section className={styles.quotes}>
             <h2 className={styles.title}>Цитата дня</h2>
 
             <CategorySelect
@@ -107,7 +107,7 @@ function Quotes() {
             <button type="button" onClick={handleRandomQuote}>
                 Получить случайную цитату
             </button>
-        </div>
+        </section>
     )
 }
 
