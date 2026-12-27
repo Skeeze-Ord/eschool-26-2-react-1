@@ -16,6 +16,7 @@ function CardList({ cards }: CardListProps) {
                         key={ card.id }
                         title={ card.title }
                         description={ card.description }
+                        backgroundColor={ card.backgroundColor }
                     />
                 )))
                 : (

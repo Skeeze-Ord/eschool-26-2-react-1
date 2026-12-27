@@ -2,6 +2,7 @@ export interface CardData {
     id: number;
     title: string;
     description: string;
+    backgroundColor?: string;
 }
 
 export const initialCards: CardData[] = [
