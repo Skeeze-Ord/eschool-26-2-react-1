@@ -1,0 +1,39 @@
+.summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.row,
+.total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.row {
+    font-size: 14px;
+    color: #666666;
+}
+
+.divider {
+    height: 1px;
+    background-color: #eeeeee;
+}
+
+.total {
+    font-size: 17px;
+    font-weight: 600;
+    color: #222222;
+}
